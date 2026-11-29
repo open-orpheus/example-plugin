@@ -22,6 +22,6 @@ export default defineConfig({
   clean: true,
   copy: [{ from: "assets/**/*", to: "dist/assets", flatten: false }, "metadata.json"],
   deps: {
-    neverBundle: ["electron", "@open-orpheus/plugin-api"],
+    neverBundle: ["electron"],
   },
 });

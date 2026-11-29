@@ -13,7 +13,8 @@ export interface PlaybackState {
   line: string | null;
 }
 
+/** The API this plugin publishes to the window's main world. */
 export interface ExamplePluginApi {
-  greeting: string;
+  getGreeting(): string;
   getPlaybackState(): PlaybackState;
 }

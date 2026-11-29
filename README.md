@@ -17,7 +17,7 @@ than scaffolding a package by hand.
 > breaking changes at any time, including the generated API and lifecycle
 > semantics.
 
-See the full [plugin development guide](../../docs/PLUGIN_DEVELOPMENT_en.md) for
+See the full [plugin development guide](https://github.com/YUCLing/open-orpheus/blob/main/docs/en/PLUGIN_DEVELOPMENT.md) for
 the manifest reference, lifecycle semantics, and packaging rules.
 
 ## Create a plugin from this template

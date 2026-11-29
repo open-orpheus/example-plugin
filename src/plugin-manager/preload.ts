@@ -4,7 +4,7 @@ import type {
   LoadedModule,
 } from "@open-orpheus/plugin-api/plugin-manager";
 
-import { contextBridge, ipcRenderer } from "electron";
+import { ipcRenderer } from "electron";
 
 import type { ExamplePluginApi, PlaybackState } from "../shared/playback";
 
@@ -52,10 +52,14 @@ export const activate: PluginModule["activate"] = async (runtime: PluginRuntime)
   }
 
   const api: ExamplePluginApi = {
-    greeting: "Hello from the plugin-manager preload!",
+    getGreeting: () => "Hello from the plugin-manager preload!",
     getPlaybackState: () => ({ ...playback }),
   };
-  contextBridge.exposeInMainWorld("examplePlugin", api);
+
+  // The host publishes this under the plugin's epoch: disabling the plugin
+  // disposes the mount, and enabling it again mounts the fresh API. No window
+  // key is ever rebound.
+  runtime.mainWorld.mount("examplePlugin", api as unknown as Record<string, unknown>);
 };
 
 export const deactivate: PluginModule["deactivate"] = () => {
