@@ -9,8 +9,8 @@
     "bundle": "asar pack dist dist.asar"
   },
   "devDependencies": {
-    "@electron/asar": "^4.3.2",
-    "@open-orpheus/plugin-api": "0.20.0",
+    "@electron/asar": "^4.3.4",
+    "@open-orpheus/plugin-api": "0.21.0",
     "tsdown": "^0.23.7"
   }
 }
