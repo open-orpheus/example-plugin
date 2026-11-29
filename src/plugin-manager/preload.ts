@@ -60,6 +60,8 @@ export const activate: PluginModule["activate"] = async (runtime: PluginRuntime)
   // disposes the mount, and enabling it again mounts the fresh API. No window
   // key is ever rebound.
   runtime.mainWorld.mount("examplePlugin", api as unknown as Record<string, unknown>);
+  // Plain main-world global, removed again when this epoch ends.
+  runtime.mainWorld.expose("examplePluginVersions", process.versions);
 };
 
 export const deactivate: PluginModule["deactivate"] = () => {

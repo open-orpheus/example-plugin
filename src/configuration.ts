@@ -22,6 +22,14 @@ export const mount: ConfigurationModule["mount"] = (root) => {
     greeting.textContent = value;
   });
 
+  const versionsRow = document.createElement("p");
+  versionsRow.style.margin = "4px 0";
+  const versions = (window as unknown as { examplePluginVersions?: NodeJS.ProcessVersions })
+    .examplePluginVersions;
+  versionsRow.textContent = versions
+    ? `运行环境：Electron ${versions.electron} · Chromium ${versions.chrome} · Node ${versions.node}`
+    : "运行环境：不可用";
+
   const timeRow = document.createElement("p");
   const lineRow = document.createElement("p");
   const stateRow = document.createElement("p");
@@ -36,7 +44,7 @@ export const mount: ConfigurationModule["mount"] = (root) => {
   lineRow.append("当前歌词：", lineValue);
   stateRow.append("状态：", stateValue);
 
-  root.append(greeting, timeRow, lineRow, stateRow);
+  root.append(greeting, versionsRow, timeRow, lineRow, stateRow);
 
   let lastReported = Number.NaN;
   let baseTime = 0;

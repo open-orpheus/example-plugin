@@ -3,8 +3,8 @@
 ![Example Plugin icon](assets/icon.jpg)
 
 **示例插件** is a complete, buildable Open Orpheus plugin and the reference
-template for plugin development. It exercises all three plugin realms and a
-configuration panel.
+template for plugin development. It exercises all three plugin realms, a bridge
+API, an exposed main-world global, and a configuration panel.
 
 This repository is a **GitHub template repository**:
 <https://github.com/open-orpheus/example-plugin>. Start a plugin from it rather
